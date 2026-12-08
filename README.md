@@ -4,7 +4,7 @@
 
 This project analyzes customer purchasing behavior, engagement patterns, and churn to identify trends that can help businesses better understand their customers and improve retention strategies.
 
-Using a dataset containing 10,000 customer records, I performed data cleaning, exploratory data analysis, customer segmentation, and churn analysis. I used Python, PostgreSQL, and Power BI to transform raw customer data into actionable business insights and developed an interactive dashboard to communicate the findings.
+Using a dataset of 10,000 customer records, I cleaned the data, performed exploratory data analysis, segmented customers, and analyzed churn. I used Python, PostgreSQL, and Power BI to transform raw customer data into actionable business insights and developed an interactive dashboard to communicate the findings.
 
 ## Business Objectives
 
@@ -188,8 +188,6 @@ Based on the observed patterns:
 
 ## Project Files
 
-The repository can be organized as follows:
-
 ```text
 Customer-Behavior-Retention-Analysis/
 │
@@ -214,8 +212,6 @@ Customer-Behavior-Retention-Analysis/
 └── README.md
 ```
 
-*Note: Add the files and screenshots you actually intend to publish. Check that you have permission to share the dataset before uploading it.*
-
 ## Conclusion
 
-This project demonstrates an end-to-end data analytics workflow, from data preparation and analysis to SQL-based investigation and interactive dashboard development. It highlights how customer purchasing behavior, engagement, and churn patterns can be examined to support data-driven business decisions.
+This project demonstrates an end-to-end data analytics workflow, from data preparation and analysis to SQL-based investigation and interactive dashboard development. It shows how customer purchasing behavior, engagement, and churn patterns can inform data-driven business decisions.
