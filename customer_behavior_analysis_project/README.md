@@ -1,66 +1,217 @@
 # Customer Behavior & Retention Analysis
 
-## Project objective
-Analyze customer transactions and engagement data to understand purchasing patterns, customer value, feedback, and churn. The project demonstrates an end-to-end analytics workflow using Python, PostgreSQL, and Power BI.
+## Project Overview
+
+This project analyzes customer purchasing behavior, engagement patterns, and churn to identify trends that can help businesses better understand their customers and improve retention strategies.
+
+Using a dataset of 10,000 customer records, I cleaned the data, performed exploratory data analysis, segmented customers, and analyzed churn. I used Python, PostgreSQL, and Power BI to transform raw customer data into actionable business insights and developed an interactive dashboard to communicate the findings.
+
+## Business Objectives
+
+- Analyze customer purchasing patterns and spending behavior.
+- Identify customer segments based on spending scores.
+- Examine factors associated with customer churn.
+- Evaluate customer engagement through website visits and cart abandonment.
+- Compare customer distribution and estimated customer value across countries.
+- Analyze customer feedback using keyword-based sentiment classification.
+- Build an interactive dashboard to communicate key performance indicators (KPIs).
+
+## Tools & Technologies
+
+| Tool | Purpose |
+|---|---|
+| Python | Data cleaning, preprocessing, and exploratory data analysis |
+| Pandas & NumPy | Data manipulation and calculations |
+| Matplotlib | Data visualization |
+| PostgreSQL | SQL queries and customer analysis |
+| Power BI | Interactive dashboard development |
 
 ## Dataset
-- 10,000 customer records
-- 14 source columns
-- 10 countries
-- Date range in `last_purchase_date`: 2023-10-31 to 2025-10-27
-- No missing values were found in the supplied file.
 
-Source columns: `customer_id`, `age`, `gender`, `country`, `annual_income`, `spending_score`, `num_purchases`, `avg_purchase_value`, `membership_years`, `website_visits_per_month`, `cart_abandon_rate`, `churned`, `feedback_text`, `last_purchase_date`.
+The dataset contains **10,000 customer records** and 14 original columns, including:
 
-## Business questions
-1. What is the overall customer churn rate?
-2. Which spending segments have the highest and lowest churn?
-3. Is website engagement associated with churn?
-4. How does cart abandonment differ between churned and retained customers?
-5. Which countries contribute the highest estimated customer value?
-6. How do customer tenure and purchase behavior vary?
-7. What feedback themes appear most often?
-8. Which active customers may warrant proactive retention outreach?
+- Customer demographics: Age, gender, and country.
+- Financial information: Annual income and spending score.
+- Purchasing behavior: Number of purchases and average purchase value.
+- Engagement: Website visits and cart abandonment rate.
+- Customer retention: Membership years and churn status.
+- Customer feedback: Text-based feedback.
+- Purchase history: Last purchase date.
 
-## Tools and workflow
-### Python
-- Validate fields and data types; remove duplicate customer IDs.
-- Engineer estimated customer value, recency, spending segments, engagement segments, and a simple feedback category.
-- Generate KPI and segment summaries plus charts.
-- Export an analysis-ready CSV for Power BI.
+The dataset was checked for missing values and duplicate customer IDs before analysis.
 
-### SQL (PostgreSQL)
-- Create a typed customer table.
-- Query KPIs, spending cohorts, engagement, country performance, membership tenure, feedback frequency, and a rule-based at-risk customer list.
+## Project Workflow
 
-### Power BI
-- Import the analysis-ready CSV from `outputs/customer_behavior_analysis_ready.csv` or the enriched file in `data/`.
-- Build the measures listed in `power_bi/DAX_measures.md`.
-- Follow the dashboard layout in `power_bi/Dashboard_Guide.md`.
+### 1. Data Cleaning & Preparation — Python
 
-## Run the Python analysis
-1. Place the original uploaded CSV at `data/Customer_Transactions.csv` (the provided project copy is included).
-2. Install dependencies: `pip install -r requirements.txt`
-3. Run: `python python/customer_behavior_analysis.py`
-4. Review generated files in `outputs/`.
+- Inspected the dataset structure and data types.
+- Checked for missing values and duplicate records.
+- Validated data consistency.
+- Prepared the dataset for exploratory analysis.
 
-## SQL setup
-1. Create a PostgreSQL database.
-2. Run `sql/01_create_table.sql`.
-3. Import `data/Customer_Transactions.csv` into `customer_transactions` with headers enabled.
-4. Run queries in `sql/02_analysis_queries.sql`.
+### 2. Exploratory Data Analysis — Python
 
-## Important metric definitions and limitations
-- **Churn rate:** `SUM(churned) / COUNT(*)`; `churned=1` means churned.
-- **Estimated customer value:** `num_purchases * avg_purchase_value`. This is a proxy calculated from the supplied fields, not verified transaction-level revenue or lifetime value.
-- **Recency:** days between each customer's last purchase and the latest `last_purchase_date` in the dataset (snapshot date). It is not measured against today's date.
-- **Feedback category:** a transparent keyword-based positive/negative grouping for exploration only. It is not a trained sentiment model and should be validated before business use.
-- **At-risk screening:** the SQL rule is a descriptive prioritization heuristic, not a churn prediction model.
-- This dataset contains customer-level summary records, not individual transaction line items. Do not describe the estimated value as actual sales revenue.
-- Correlations and group differences are descriptive and do not establish causation.
-- Currency is not specified in the source; do not add a currency symbol or claim a currency.
+Analyzed customer demographics, purchasing behavior, spending patterns, and engagement metrics.
 
-## Suggested project extensions
-- Train and validate a churn classification model (logistic regression / random forest) with a held-out test set and class-imbalance evaluation.
-- Use a proper sentiment model or manually validated labels for customer feedback.
-- If transaction-level dates and amounts become available, build cohort retention and true RFM analysis.
+Key metrics included:
+- Average customer age.
+- Average annual income.
+- Average spending score.
+- Average number of purchases.
+- Average purchase value.
+- Customer churn rate.
+
+### 3. Customer Segmentation & Feature Engineering — Python
+
+Created three customer spending segments using spending scores:
+
+- **Low Spenders:** Scores from 1–25.
+- **Medium Spenders:** Scores from 26–50.
+- **High Spenders:** Scores from 51–100.
+
+Also calculated estimated customer value using:
+
+`Estimated Customer Value = Number of Purchases × Average Purchase Value`
+
+This is an estimated value metric, not audited revenue or actual customer lifetime value.
+
+### 4. SQL Analysis — PostgreSQL
+
+Used PostgreSQL to perform additional business analysis, including:
+
+- Overall customer KPIs.
+- Customer segmentation.
+- Estimated customer value by segment.
+- Churn analysis.
+- Customer comparisons across countries.
+- Identification of potentially at-risk customers using heuristic criteria.
+- Customer value rankings.
+
+### 5. Interactive Dashboard — Power BI
+
+Developed a four-page interactive dashboard:
+
+**Page 1: Executive Overview**
+- Total customers.
+- Churn rate.
+- Churned customers.
+- Estimated customer value.
+- Average spending score.
+- Average purchase value.
+- Customer distribution by country.
+- Customer retention status.
+- Churn rate by spending segment.
+
+**Page 2: Customer Segmentation**
+- Customer distribution across spending segments.
+- Average purchases by spending segment.
+- Estimated customer value by segment.
+- Relationship between annual income and spending score.
+
+**Page 3: Retention & Engagement**
+- Churn rate by membership years.
+- Cart abandonment by churn status.
+- Website visits by churn status.
+- Relationship between website visits and cart abandonment.
+
+**Page 4: Customer Feedback & Geography**
+- Customer distribution by country.
+- Estimated customer value by country.
+- Customer feedback sentiment distribution.
+- Customer feedback categories by churn status.
+
+## Key Findings
+
+### Customer Overview
+
+| KPI | Result |
+|---|---:|
+| Total Customers | 10,000 |
+| Average Age | 44.05 |
+| Average Spending Score | 50.92 |
+| Average Purchases | 22.58 |
+| Average Purchase Value | 47.45 |
+| Overall Churn Rate | 10.90% |
+| Estimated Customer Value | 11,065,776.09 |
+
+### Customer Segmentation
+
+| Spending Segment | Customers | Average Purchases | Churn Rate |
+|---|---:|---:|---:|
+| Low Spender | 2,417 | 18.62 | 23.96% |
+| Medium Spender | 2,496 | 21.34 | 10.50% |
+| High Spender | 5,087 | 25.06 | 4.89% |
+
+**Insight:** Low-spending customers had a higher churn rate than medium- and high-spending customers. High-spending customers also had the highest average purchase frequency.
+
+### Customer Engagement & Retention
+
+| Metric | Retained Customers | Churned Customers |
+|---|---:|---:|
+| Average Website Visits | 15.96 | 12.49 |
+| Average Cart Abandonment | 48.51% | 63.30% |
+| Average Purchases | 23.19 | 17.53 |
+| Average Membership Years | 6.52 | 4.87 |
+
+**Insight:** Churned customers showed lower website engagement, higher cart abandonment, fewer purchases, and shorter membership duration.
+
+## Business Recommendations
+
+Based on the observed patterns:
+
+1. **Improve retention among low-spending customers:** Explore targeted promotions and engagement campaigns.
+2. **Reduce cart abandonment:** Investigate checkout friction and consider reminders for abandoned carts.
+3. **Improve customer engagement:** Encourage repeat website visits through personalized offers and relevant recommendations.
+4. **Strengthen customer loyalty:** Explore retention initiatives for customers with shorter membership durations.
+5. **Monitor customer feedback:** Use feedback trends to identify areas where customer experience may need improvement.
+
+## Limitations
+
+- The analysis is based on observational data and does not establish causal relationships.
+- Estimated customer value is calculated using purchase frequency multiplied by average purchase value; it is not actual customer lifetime value.
+- At-risk customer identification uses heuristic criteria rather than a trained predictive model.
+- Feedback sentiment categories are based on keyword matching and are approximate indicators, not predictions from a trained NLP model.
+- Recency was calculated relative to the latest purchase date in the dataset.
+
+## Skills Demonstrated
+
+- Data Cleaning & Preprocessing
+- Exploratory Data Analysis (EDA)
+- Data Manipulation
+- Customer Segmentation
+- SQL Querying
+- Churn Analysis
+- KPI Development
+- Data Visualization
+- Dashboard Development
+- Business Insight Generation
+
+## Project Files
+
+```text
+Customer-Behavior-Retention-Analysis/
+│
+├── data/
+│   └── customer_transactions.csv
+│
+├── notebooks/
+│   └── customer_behavior_analysis.ipynb
+│
+├── sql/
+│   └── customer_analysis.sql
+│
+├── powerbi/
+│   └── Customer_Behavior_Retention_Analysis.pbix
+│
+├── screenshots/
+│   ├── executive_overview.png
+│   ├── customer_segmentation.png
+│   ├── retention_engagement.png
+│   └── feedback_geography.png
+│
+└── README.md
+```
+
+## Conclusion
+
+This project demonstrates an end-to-end data analytics workflow, from data preparation and analysis to SQL-based investigation and interactive dashboard development. It shows how customer purchasing behavior, engagement, and churn patterns can inform data-driven business decisions.
